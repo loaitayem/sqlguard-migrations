@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Audit a Postgres or SQLite migration for lock risk, missing CONCURRENTLY and NOT VALID, unbounded writes and hardcoded secrets. Runs entirely in your browser; nothing is uploaded.">
+<title>SQLGuard - Postgres and SQLite migration lock and safety auditor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>SQLGuard <span class="sub">playground for the Postgres and SQLite migration lock and safety auditor</span></h1>
+  <p class="privacy" id="privacy-note">Paste or drop a migration: it is audited in this tab and never leaves it. This page cannot make network requests (<code>connect-src 'none'</code>), has no analytics, fonts or CDNs, and reads a dropped file only in your browser's memory. Secret literals are not repeated in the findings table or in downloaded reports.</p>
+  <p class="egress"><button class="chip" type="button" id="btn-egress-test">Try to send data out</button> <span id="egress-result" role="status" aria-live="polite">Not tested yet.</span></p>
+</header>
+
+<main>
+  <section aria-labelledby="h-input">
+    <h2 id="h-input">1. Pick a sample, paste your own, or drop a file</h2>
+    <div class="row" id="preset-row"></div>
+    <p class="hint" id="preset-blurb"></p>
+    <div class="row">
+      <label class="label" for="dialect-select">Dialect</label>
+      <select id="dialect-select">
+        <option value="postgres">postgres</option>
+        <option value="sqlite">sqlite</option>
+      </select>
+      <label class="label" for="file-pick">Open a local .sql file</label>
+      <input id="file-pick" type="file" accept=".sql,text/plain">
+      <span class="hint" id="file-name"></span>
+    </div>
+    <label class="label" for="source-input">Migration SQL</label>
+    <textarea id="source-input" spellcheck="false" autocomplete="off" rows="18"></textarea>
+    <p class="hint">Dropping a file onto the box reads it with the browser's file reader. It is not uploaded anywhere.</p>
+    <ul class="warnings" id="input-warnings" hidden></ul>
+  </section>
+
+  <section aria-labelledby="h-summary">
+    <h2 id="h-summary">2. Audit dashboard</h2>
+    <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+    <div class="cards">
+      <div class="card"><span class="num" id="score">0</span><span class="cap">Safety score (0-100)</span></div>
+      <div class="card"><span class="num lock" id="lock-badge">NONE</span><span class="cap">Highest lock level</span></div>
+      <div class="card"><span class="num" id="count-error">0</span><span class="cap">Errors</span></div>
+      <div class="card"><span class="num" id="count-warning">0</span><span class="cap">Warnings</span></div>
+      <div class="card"><span class="num" id="count-info">0</span><span class="cap">Info</span></div>
+    </div>
+    <p class="hint" id="lock-note"></p>
+    <div class="row">
+      <span class="label">Show:</span>
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="error" aria-pressed="false">Errors</button>
+      <button class="chip" type="button" data-filter="warning" aria-pressed="false">Warnings</button>
+      <button class="chip" type="button" data-filter="info" aria-pressed="false">Info</button>
+      <label class="label" for="filter-text">Search</label>
+      <input id="filter-text" type="search" autocomplete="off" spellcheck="false">
+    </div>
+    <table class="findings" id="findings">
+      <thead><tr><th>Rule</th><th>Severity</th><th>Line</th><th>Finding and how to fix it</th></tr></thead>
+      <tbody id="findings-body"></tbody>
+    </table>
+    <p class="hint" id="findings-empty" hidden></p>
+  </section>
+
+  <section aria-labelledby="h-fix">
+    <h2 id="h-fix">3. Safe auto-fix preview (unified diff)</h2>
+    <p class="hint" id="fix-summary"></p>
+    <pre class="diff" id="fix-diff" aria-label="Unified diff preview"></pre>
+    <h3>Fixes in the diff</h3>
+    <ul class="plain" id="fix-applied"></ul>
+    <h3>Left for you</h3>
+    <ul class="plain" id="fix-skipped"></ul>
+    <div class="row">
+      <button class="primary" type="button" id="btn-sarif">Download SARIF 2.1.0</button>
+      <button class="primary" type="button" id="btn-csv">Download CSV</button>
+      <button class="primary" type="button" id="btn-md">Download Markdown</button>
+      <span id="export-status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pro">
+    <h2 id="h-pro">Free vs Pro</h2>
+    <table class="compare">
+      <thead><tr><th>In the VS Code extension</th><th>Free</th><th>Pro, $19 one-time</th></tr></thead>
+      <tbody>
+        <tr><td>16 audit rules (SG-000 to SG-015) as you type, quote and comment aware</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Ignore comments and syntax checks (SG-000)</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Migration safety score, 0-100</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Highest Postgres lock level</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Safe rewrite diff preview (never edits your files)</td><td>No</td><td>Yes</td></tr>
+        <tr><td>SARIF 2.1.0, CSV and Markdown export</td><td>No</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+    <p>The extension works offline and never edits a file for you. This playground shows the dashboard, the diff preview and the exports on text you give it. The extension and its install steps are on <a href="https://github.com/loaitayem/sqlguard-migrations" rel="noopener noreferrer">GitHub</a>. A Pro checkout link will appear in that README when the listing is ready; there is none on this page.</p>
+  </section>
+</main>
+
+<footer>
+  <p>SQLGuard is MIT licensed and was built with AI assistance, then checked with automated tests in Node and in headless Chrome. This page lists no users, installs or reviews because there is nothing to report yet. Findings are static analysis of the text you give it: review every fix before you apply it. A password or token literal is named in the finding and is not copied into the table or the downloaded reports.</p>
+</footer>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

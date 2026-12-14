@@ -1,0 +1,16 @@
+{
+  "name": "sqlguard-playground",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-egress browser playground for SQLGuard, the Postgres and SQLite migration lock and safety auditor.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/bundle-engine.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/verify-chrome.mjs",
+    "hygiene": "node scripts/hygiene.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
