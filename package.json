@@ -1,0 +1,103 @@
+{
+  "name": "sqlguard-migrations",
+  "displayName": "SQLGuard \u2014 Postgres & SQLite Migration Safety & Lock Auditor",
+  "description": "Offline SQL migration linter: 16 rules for lock-heavy DDL, missing CONCURRENTLY and NOT VALID, table rewrites, unbounded UPDATE/DELETE, missing lock_timeout, schema footguns and hardcoded secrets. Quote- and comment-aware, zero telemetry. Pro adds a safety score, lock-level summary, patch-verified safe-rewrite diffs and SARIF/CSV/Markdown export.",
+  "version": "1.0.0",
+  "publisher": "loaitayem",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F2A3F",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "sql",
+    "postgres",
+    "postgresql",
+    "sqlite",
+    "migration",
+    "lint",
+    "database",
+    "lock",
+    "sarif"
+  ],
+  "activationEvents": [
+    "onLanguage:sql",
+    "workspaceContains:**/*.sql"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "sqlguard.auditActive",
+        "title": "SQLGuard: Audit Active SQL Migration"
+      },
+      {
+        "command": "sqlguard.auditWorkspace",
+        "title": "SQLGuard: Audit All Workspace SQL Files (Pro)"
+      },
+      {
+        "command": "sqlguard.exportReport",
+        "title": "SQLGuard: Export SARIF / CSV / Markdown Report (Pro)"
+      },
+      {
+        "command": "sqlguard.previewFixDiff",
+        "title": "SQLGuard: Preview Safe Rewrite Diff (Pro)"
+      },
+      {
+        "command": "sqlguard.activateLicense",
+        "title": "SQLGuard: Activate / Manage Pro License"
+      }
+    ],
+    "configuration": {
+      "title": "SQLGuard",
+      "properties": {
+        "sqlguard.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show SQLGuard diagnostics in SQL files."
+        },
+        "sqlguard.dialect": {
+          "type": "string",
+          "enum": [
+            "postgres",
+            "sqlite"
+          ],
+          "default": "postgres",
+          "description": "SQL dialect. Locking, CONCURRENTLY, lock_timeout and type rules apply to postgres only."
+        },
+        "sqlguard.ignoreRules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^SG-0(?:0[0-9]|1[0-5])$"
+          },
+          "default": [],
+          "description": "Rule ids to silence everywhere, for example [\"SG-011\", \"SG-013\"]. Single findings can use a `-- sqlguard-ignore SG-011` comment."
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "pack:vsix": "node scripts/pack-vsix.mjs",
+    "hygiene": "node scripts/hygiene.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loaitayem/sqlguard-migrations.git"
+  },
+  "homepage": "https://loaitayem.github.io/sqlguard-migrations/",
+  "bugs": {
+    "url": "https://github.com/loaitayem/sqlguard-migrations/issues"
+  }
+}
