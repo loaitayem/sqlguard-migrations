@@ -70,3 +70,7 @@ Free users never contact any server. Pro sends only the license key and organiza
 - Placeholders such as `PASSWORD '${DB_PASSWORD}'` or psql's `PASSWORD :'pw'` are not treated as hardcoded secrets.
 
 MIT licensed.
+
+## Scan a whole repository
+
+This check is one of the six engines in GuardSuite: EnvGuard, SpecGuard, ActionGuard, DockerGuard, SQLGuard and KubeGuard, run together offline over a repository with CI gates and HTML, SARIF, CSV and JSON reports. Try the free in-browser playground at https://loaitayem.github.io/guardsuite-cli/ or get the Pro command line tool ($29, one-time) at https://loaitayem.itch.io/guardsuite-cli.
