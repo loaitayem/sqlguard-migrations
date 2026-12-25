@@ -119,5 +119,5 @@ test('docs: README documents every rule, the ignore syntax and the Pro and Free 
     assert.ok(r.help.length > 40 && r.title.length > 5);
   }
   for (const s of ['-- sqlguard-ignore SG-001', 'sqlguard-ignore-file', 'SARIF 2.1.0', 'formula-safe', '$19', 'ACCESS EXCLUSIVE', 'patch']) assert.ok(readme.includes(s), s);
-  assert.match(read('LICENSE'), /^MIT License/);
+  assert.match(read('LICENSE'), /^Free to use, not to resell/);
 });

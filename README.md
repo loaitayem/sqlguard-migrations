@@ -69,7 +69,7 @@ Free users never contact any server. Pro sends only the license key and organiza
 - Lock levels are the strongest lock the statement can request, from the Postgres documentation; the hold time depends on your data.
 - Placeholders such as `PASSWORD '${DB_PASSWORD}'` or psql's `PASSWORD :'pw'` are not treated as hardcoded secrets.
 
-MIT licensed.
+Free to use, not to resell: see `LICENSE`.
 
 ## Scan a whole repository
 

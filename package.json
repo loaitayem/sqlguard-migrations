@@ -4,7 +4,7 @@
   "description": "Offline SQL migration linter: 16 rules for lock-heavy DDL, missing CONCURRENTLY and NOT VALID, table rewrites, unbounded UPDATE/DELETE, missing lock_timeout, schema footguns and hardcoded secrets. Quote- and comment-aware, zero telemetry. Pro adds a safety score, lock-level summary, patch-verified safe-rewrite diffs and SARIF/CSV/Markdown export.",
   "version": "1.0.0",
   "publisher": "loaitayem",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "icon": "icon.png",
   "galleryBanner": {
     "color": "#0F2A3F",
