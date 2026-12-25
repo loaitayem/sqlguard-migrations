@@ -30,3 +30,7 @@ node scripts/bundle-engine.mjs --check
 ```
 
 To publish on GitHub Pages, copy `index.html`, `css/` and `js/` to the root of the `gh-pages` branch of `sqlguard-migrations`. Every asset path is relative (`./`), so it works at `/` and at `/sqlguard-migrations/`.
+
+## License
+
+Free to use, not to resell. See [LICENSE](LICENSE).
