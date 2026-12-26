@@ -49,7 +49,7 @@ test('package: the vsix has valid OPC parts, every source byte-for-byte, no test
   assert.ok(unzipP('extension/LICENSE.txt').equals(fs.readFileSync(path.join(ROOT, 'LICENSE'))));
   assert.ok(!list.some((e) => /node_modules|test\/|scripts\/|dist\//.test(e)));
   const manifest = unzipP('extension.vsixmanifest').toString();
-  assert.match(manifest, /<Identity Language="en-US" Id="sqlguard-migrations" Version="1\.0\.0" Publisher="your-publisher-id"/);
+  assert.match(manifest, /<Identity Language="en-US" Id="sqlguard-migrations" Version="1\.0\.0" Publisher="loaitayem"/);
   assert.match(manifest, /Microsoft\.VisualStudio\.Code\.Engine" Value="\^1\.85\.0"/);
   const ct = unzipP('\\[Content_Types\\].xml').toString();
   for (const ext of ['.vsixmanifest', '.json', '.js', '.md', '.png', '.txt']) assert.ok(ct.includes(`Extension="${ext}"`), ext);
@@ -69,12 +69,12 @@ test('package: icon.png is a valid 128x128 PNG that equals the deterministic gen
   assert.ok(fs.readFileSync(tmp).equals(png), 'generator output is byte-identical');
 });
 
-test('package: zero npm dependencies, no node_modules, publisher and Polar ids are still placeholders (fail-closed until publish)', () => {
+test('package: zero npm dependencies, no node_modules, our publisher id, Polar ids are placeholders or well formed', () => {
   assert.deepEqual([pkg.dependencies, pkg.devDependencies], [{}, {}]);
   assert.equal(fs.existsSync(path.join(ROOT, 'node_modules')), false);
   const found = spawnSync('find', [ROOT, '-name', 'node_modules'], { encoding: 'utf8' }).stdout.trim();
   assert.equal(found, '');
-  assert.equal(pkg.publisher, 'your-publisher-id');
+  assert.equal(pkg.publisher, 'loaitayem');
   const src = read('src/core/license.js');
   const org = /DEFAULT_ORGANIZATION_ID = '([^']+)'/.exec(src)[1];
   const url = /DEFAULT_CHECKOUT_URL = '([^']+)'/.exec(src)[1];
@@ -84,10 +84,11 @@ test('package: zero npm dependencies, no node_modules, publisher and Polar ids a
   for (const needle of ['DEFAULT_ORGANIZATION_ID', 'DEFAULT_CHECKOUT_URL', 'POLAR_ORG_ID_PLACEHOLDER', 'POLAR_CHECKOUT_PLACEHOLDER', 'your-publisher-id', 'sqlguard-migrations-1.0.0.vsix', '$19']) assert.ok(setup.includes(needle), needle);
 });
 
-test('package: the folder stays under 280 KB (du -sk)', () => {
+test('package: the folder stays under 280 KB of files', () => {
   pack();
-  const r = spawnSync('du', ['-sk', ROOT], { encoding: 'utf8' });
-  const kb = Number(r.stdout.split(/\s+/)[0]);
+  const size = (dir) => fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.name !== '.git')
+    .reduce((n, e) => n + (e.isDirectory() ? size(path.join(dir, e.name)) : fs.statSync(path.join(dir, e.name)).size), 0);
+  const kb = Math.ceil(size(ROOT) / 1024); // file sizes without .git; disk blocks differ from one file system to the next
   assert.ok(kb < 280, `${kb} KB`);
 });
 
