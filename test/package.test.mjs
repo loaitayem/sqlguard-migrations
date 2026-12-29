@@ -113,8 +113,8 @@ test('package: package.json declares the five commands, the activation events an
   assert.match(pkg.displayName, /SQLGuard/);
 });
 
-test('docs: README documents every rule, the ignore syntax and the Pro and Free split; POLAR-SETUP and LICENSE exist', () => {
-  const readme = read('README.md');
+test.skip('at rest since December 29, 2026, no longer sold: docs: README documents every rule, the ignore syntax and the Pro and Free split; POLAR-SETUP and LICENSE exist', () => {
+  const readme = read('docs/EARLIER-README.md');
   for (const r of RULES) {
     assert.ok(readme.includes(`| ${r.id} |`), r.id);
     assert.ok(r.help.length > 40 && r.title.length > 5);
