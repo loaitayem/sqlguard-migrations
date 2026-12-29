@@ -3,7 +3,7 @@
 # SQLGuard — Postgres & SQLite Migration Safety & Lock Auditor
 
 > **Interactive Browser Playground (zero egress):** https://loaitayem.github.io/sqlguard-migrations/
-> **Free launch edition (v1.0.0):** Every free-tier SQL migration check (SG-000 through SG-015) runs 100% offline. Pro license checkout is opening soon — see this repository for release updates.
+> **Free launch edition (v1.0.0):** Every free-tier SQL migration check (SG-000 through SG-015) runs 100% offline.
 
 
 Lint your SQL migrations **offline, inside VS Code**, before they take your database down. No database connection, no account, no telemetry. Free mode never touches the network.
@@ -77,4 +77,4 @@ Free to use, not to resell: see `LICENSE`.
 
 This check is one of the six engines in GuardSuite: EnvGuard, SpecGuard, ActionGuard, DockerGuard, SQLGuard and KubeGuard, run together offline over a repository with CI gates and HTML, SARIF, CSV and JSON reports. Try the free in-browser playground at https://loaitayem.github.io/guardsuite-cli/
 
-© 2026 FABROQ LLC. Terms of use: see [LICENSE](LICENSE).
+© 2026 FABROQ LLC. Terms of use: see [LICENSE](../LICENSE).
