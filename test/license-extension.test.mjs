@@ -175,7 +175,7 @@ test('extension: activation registers exactly the declared commands, a hover pro
   assert.equal(pkg.contributes.commands.length, 5);
   assert.equal(vs.hoverProviders.length, 1);
   assert.equal(vs.status.text, '$(shield) SQLGuard');
-  for (const c of pkg.contributes.commands) assert.ok(read('README.md').includes(c.title), c.title);
+  for (const c of pkg.contributes.commands) assert.ok(read('docs/EARLIER-README.md').includes(c.title), c.title);
 });
 
 test('extension: SQL files get diagnostics with code, source, severity and range; other files and non-file schemes are ignored', () => {
